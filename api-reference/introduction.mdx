@@ -1,33 +1,41 @@
 ---
-title: 'Introduction'
-description: 'Example section for showcasing API endpoints'
+title: "Introduction"
+description: "Connect an MDX endpoint page to the Plant Store OpenAPI specification."
 ---
-
-<Note>
-  If you're not looking to build API reference documentation, you can delete
-  this section by removing the api-reference folder.
-</Note>
 
 ## Welcome
 
-There are two ways to build API documentation: [OpenAPI](https://mintlify.com/docs/api-playground/openapi/setup) and [MDX components](https://mintlify.com/docs/api-playground/mdx/configuration). For the starter kit, we are using the following OpenAPI specification.
+The [Plant Store specification](https://github.com/steipete/mintlify-docs/blob/main/api-reference/openapi.json)
+defines the operations, parameters, and responses in this section. Each endpoint
+page selects an operation by method and path. For example, [Get Plants](/api-reference/endpoint/get)
+uses this frontmatter.
 
-<Card
-  title="Plant Store Endpoints"
-  icon="leaf"
-  href="https://github.com/steipete/mintlify-docs/blob/main/api-reference/openapi.json"
->
-  View the OpenAPI specification file
-</Card>
+```yaml api-reference/endpoint/get.mdx
+---
+title: "Get Plants"
+openapi: "GET /plants"
+---
+```
+
+The specification also defines [Create Plant](/api-reference/endpoint/create),
+[Delete Plant](/api-reference/endpoint/delete), and a [New Plant webhook](/api-reference/endpoint/webhook).
 
 ## Authentication
 
-All API endpoints are authenticated using Bearer tokens and picked up from the specification file.
+The example declares HTTP bearer authentication in `components.securitySchemes.bearerAuth`.
+The top-level `security` field applies that scheme to the operations.
 
 ```json
-"security": [
-  {
-    "bearerAuth": []
-  }
-]
+{
+  "security": [{ "bearerAuth": [] }]
+}
 ```
+
+Use sample data only. Replace the example server URL with your own HTTPS endpoint before testing authenticated requests.
+
+## Remove the sample API
+
+1. Remove the API reference tab from `docs.json` and delete the `api-reference/` folder.
+2. Remove or replace the API cards in `index.mdx` and `quickstart.mdx` and the Plant Store link in `essentials/settings.mdx`.
+3. If you copied the [editor rules](/ai-tools/cursor), update any references to the sample OpenAPI file in those rules.
+4. Run the [link and validation checks](/development#validating-links) to confirm the remaining guides still work.

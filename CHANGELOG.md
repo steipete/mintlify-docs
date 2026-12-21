@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Document the supported Node.js versions for Mintlify CLI 4.3.204 and check the minimum in CI. Thanks @SebTardif. (#4)
+- Improve text contrast, add image descriptions, and check accessibility and links in CI.
+- Correct the starter paths for editor rules, snippets, navigation, and API examples.
+
 - Fix the CLI update command and link the API example to this repository’s OpenAPI specification. Thanks @SebTardif. (#3, #5)
 - Validate documentation content, navigation, configuration, and OpenAPI in CI.
 

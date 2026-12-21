@@ -1,94 +1,63 @@
 ---
-title: 'Development'
-description: 'Preview changes locally to update your docs'
+title: "Development"
+description: "Run a local preview and check your changes before publishing."
 ---
 
 <Info>
-  **Prerequisites**:
-  - Node.js version 19 or higher
-  - A docs repository with a `docs.json` file
+  **Prerequisites**
+
+  - Use **Node.js 24** to match CI. The CLI requires Node.js 22.20 or later and excludes Node.js 25.
+  - Run commands from the directory containing `docs.json`.
 </Info>
 
-Follow these steps to install and run Mintlify on your operating system.
+## Preview locally
 
-<Steps>
-<Step title="Install the Mintlify CLI">
-
-```bash
-npm i -g mint
-```
-</Step>
-
-<Step title="Preview locally">
-
-Navigate to your docs directory where your `docs.json` file is located, and run the following command:
+Check your Node.js version, then start the same Mintlify CLI version used by this repository.
 
 ```bash
-mint dev
+node --version
+npx --yes --package mint@4.3.204 mint dev
 ```
 
-A local preview of your documentation will be available at `http://localhost:3000`.
-
-</Step>
-</Steps>
+Open the URL printed by the CLI, usually `http://localhost:3000`. Save an MDX file to refresh the preview. Press Ctrl+C to stop the server.
 
 ## Custom ports
 
-By default, Mintlify uses port 3000. You can customize the port Mintlify runs on by using the `--port` flag. For example, to run Mintlify on port 3333, use this command:
+To request a different port, pass `--port`. If that port is busy, use the URL printed in the terminal.
 
 ```bash
-mint dev --port 3333
-```
-
-If you attempt to run Mintlify on a port that's already in use, it will use the next available port:
-
-```md
-Port 3000 is already in use. Trying 3001 instead.
-```
-
-## Mintlify versions
-
-Please note that each CLI release is associated with a specific version of Mintlify. If your local preview does not align with the production version, please update the CLI:
-
-```bash
-mint update
+npx --yes --package mint@4.3.204 mint dev --port 3333
 ```
 
 ## Validating links
 
-The CLI can assist with validating links in your documentation. To identify any broken links, use the following command:
+Run these checks before opening a pull request. Validation builds the docs and checks the OpenAPI specification. The other checks find broken internal links, missing image descriptions, and low contrast.
 
 ```bash
-mint broken-links
+npx --yes --package mint@4.3.204 mint validate --telemetry=false
+npx --yes --package mint@4.3.204 mint broken-links --telemetry=false
+npx --yes --package mint@4.3.204 mint a11y --telemetry=false
 ```
 
 ## Deployment
 
-If the deployment is successful, you should see the following:
+If the repository is connected to Mintlify, check the deployment status on the commit that changed your docs.
 
 <Frame>
-  <img src="/images/checks-passed.png" alt="Screenshot of a deployment confirmation message that says All checks have passed." style={{ borderRadius: '0.5rem' }} />
+  <img src="/images/checks-passed.png" alt="A successful Mintlify Deployment check on GitHub" />
 </Frame>
-
-## Code formatting
-
-We suggest using extensions on your IDE to recognize and format MDX. If you're a VSCode user, consider the [MDX VSCode extension](https://marketplace.visualstudio.com/items?itemName=unifiedjs.vscode-mdx) for syntax highlighting, and [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) for code formatting.
 
 ## Troubleshooting
 
 <AccordionGroup>
   <Accordion title='Error: Could not load the "sharp" module using the darwin-arm64 runtime'>
-
-    This may be due to an outdated version of node. Try the following:
-    1. Remove the currently-installed version of the CLI: `npm remove -g mint`
-    2. Upgrade to Node v19 or higher.
-    3. Reinstall the CLI: `npm i -g mint`
+    1. Run `node --version`. Use Node.js 22.20 or later, excluding Node.js 25. CI uses Node.js 24.
+    2. On Apple silicon, run `node -p "process.arch"`. A native installation prints `arm64`.
+    3. Restart the preview with the pinned `npx` command above. If you installed Mintlify globally, reinstall it under the supported Node.js version with `npm install -g mint@4.3.204`.
   </Accordion>
-
-  <Accordion title="Issue: Encountering an unknown error">
-  
-    Solution: Go to the root of your device and delete the `~/.mintlify` folder. Then run `mint dev` again.
+  <Accordion title="The preview shows a 404">
+    Start the CLI in the folder containing `docs.json`. Check that the page path matches its MDX filename, including capitalization, in [navigation](/essentials/navigation).
   </Accordion>
 </AccordionGroup>
 
-Curious about what changed in the latest CLI version? Check out the [CLI changelog](https://www.npmjs.com/package/mintlify?activeTab=versions).
+See [Mintlify CLI versions](https://www.npmjs.com/package/mint?activeTab=versions) when updating the CLI pin.

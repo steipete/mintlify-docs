@@ -1,35 +1,29 @@
 ---
-title: 'Code blocks'
-description: 'Display inline code and code blocks'
-icon: 'code'
+title: "Code blocks"
+description: "Format commands and show a file with syntax highlighting."
+icon: "code"
 ---
 
 ## Inline code
 
-To denote a `word` or `phrase` as code, enclose it in backticks (`).
-
-```
-To denote a `word` or `phrase` as code, enclose it in backticks (`).
-```
+Wrap a filename or command in backticks. For example, writing
+`` `docs.json` `` produces `docs.json`.
 
 ## Code blocks
 
-Use [fenced code blocks](https://www.markdownguide.org/extended-syntax/#fenced-code-blocks) by enclosing code in three backticks and follow the leading ticks with the programming language of your snippet to get syntax highlighting. Optionally, you can also write the name of your code after the programming language.
-
-```java HelloWorld.java
-class HelloWorld {
-    public static void main(String[] args) {
-        System.out.println("Hello, World!");
-    }
-}
-```
+Fence a code block with three backticks. Put the language after the opening
+fence and optionally add a filename.
 
 ````md
-```java HelloWorld.java
-class HelloWorld {
-    public static void main(String[] args) {
-        System.out.println("Hello, World!");
-    }
-}
+```javascript hello.js
+console.log("Hello, world!");
 ```
 ````
+
+The rendered block shows the filename above the code.
+
+```javascript hello.js
+console.log("Hello, world!");
+```
+
+Save the code as `hello.js` and run `node hello.js`. It prints `Hello, world!`.

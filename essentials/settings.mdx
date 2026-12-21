@@ -1,6 +1,6 @@
 ---
 title: 'Global Settings'
-description: 'Mintlify gives you complete control over the look and feel of your documentation using the docs.json file'
+description: 'Set the site name, theme, navigation, and API options in docs.json.'
 icon: 'gear'
 ---
 
@@ -9,9 +9,7 @@ Every Mintlify site needs a `docs.json` file with the core configuration setting
 ## Properties
 
 <ResponseField name="name" type="string" required>
-Name of your project. Used for the global title.
-
-Example: `mintlify`
+  The site name shown in the browser tab title, such as `Mint Starter Kit`.
 
 </ResponseField>
 
@@ -26,7 +24,7 @@ Example: `mintlify`
 </ResponseField>
 
 <ResponseField name="logo" type="string or object">
-  Path to logo image or object with path to "light" and "dark" mode logo images
+  Use a single logo path or supply separate images for light and dark modes.
   <Expandable title="Logo">
     <ResponseField name="light" type="string">
       Path to the logo in light mode
@@ -35,7 +33,7 @@ Example: `mintlify`
       Path to the logo in dark mode
     </ResponseField>
     <ResponseField name="href" type="string" default="/">
-      Where clicking on the logo links you to
+      The page the logo links to.
     </ResponseField>
   </Expandable>
 </ResponseField>
@@ -48,8 +46,7 @@ Example: `mintlify`
   Hex color codes for your global theme
   <Expandable title="Colors">
     <ResponseField name="primary" type="string" required>
-      The primary color. Used for most often for highlighted content, section
-      headers, accents, in light mode
+      The default color for accents and highlighted content.
     </ResponseField>
     <ResponseField name="light" type="string">
       The primary color used in dark mode.
@@ -72,27 +69,31 @@ Example: `mintlify`
   </Expandable>
 
   ```json
-  "navbar": {
-    "links": [{ "label": "Support", "href": "mailto:hi@example.com" }],
-    "primary": { "type": "button", "label": "Dashboard", "href": "https://example.com" }
+  {
+    "navbar": {
+      "links": [{ "label": "Support", "href": "mailto:hi@example.com" }],
+      "primary": { "type": "button", "label": "Dashboard", "href": "https://example.com" }
+    }
   }
   ```
 </ResponseField>
 
 <ResponseField name="navigation.versions" type="array">
-  Version dropdowns live under `navigation`, not at the top of `docs.json`.
+  Use `navigation.versions` for a version dropdown.
 </ResponseField>
 
 <ResponseField name="navigation.global.anchors" type="array">
   External links shown on every page. A top-level `anchors` key is rejected. Each item uses `anchor`, `href`, and `icon`.
 
   ```json
-  "navigation": {
-    "pages": ["index"],
-    "global": {
-      "anchors": [
-        { "anchor": "Documentation", "href": "https://example.com/docs", "icon": "book-open-cover" }
-      ]
+  {
+    "navigation": {
+      "pages": ["index"],
+      "global": {
+        "anchors": [
+          { "anchor": "Documentation", "href": "https://example.com/docs", "icon": "book-open-cover" }
+        ]
+      }
     }
   }
   ```
@@ -103,11 +104,11 @@ Example: `mintlify`
 </ResponseField>
 
 <ResponseField name="navigation.tabs" type="array">
-  Tabs live under `navigation`, not at the top of `docs.json`. Each item has a `tab` label and a navigation collection such as `groups`. See [Navigation](/essentials/navigation).
+  Each tab has a `tab` label and a navigation collection such as `groups`. See [Navigation](/essentials/navigation).
 </ResponseField>
 
 <ResponseField name="api" type="API">
-  Configuration for API settings. Learn more about API pages at [API Components](/api-reference/introduction).
+  See how an endpoint page uses the [Plant Store specification](/api-reference/introduction).
   <Expandable title="API">
     <ResponseField name="mdx" type="object">
       Settings for API endpoints defined in MDX. `server` is a base URL or array of base URLs.
@@ -120,8 +121,6 @@ Example: `mintlify`
       <Expandable title="Playground">
         <ResponseField name="display" default="interactive" type='"interactive" | "simple" | "none" | "auth"'>
           `interactive` is the full playground. `simple` shows the endpoint without extra controls. `none` hides it. `auth` shows it only to signed-in users.
-
-          Learn more at the [playground guides](/api-reference/introduction)
         </ResponseField>
       </Expandable>
     </ResponseField>
@@ -130,10 +129,12 @@ Example: `mintlify`
 </ResponseField>
 
 <ResponseField name="api.openapi" type="string | string[] | object">
-  OpenAPI files live under `api.openapi`, not a top-level `openapi` key. The value is a URL, a relative path, an array of those, or an object that also names overlay documents.
+  Specify a URL, a relative path, an array of either, or an object with overlay documents.
 
   ```json
-  "api": { "openapi": "https://example.com/openapi.json" }
+  {
+    "api": { "openapi": "https://example.com/openapi.json" }
+  }
   ```
 </ResponseField>
 
@@ -141,10 +142,12 @@ Example: `mintlify`
   Social links live under `footer.socials`. A top-level `footerSocials` key is rejected. Each key is a platform name and each value is a URL.
 
   ```json
-  "footer": {
-    "socials": {
-      "x": "https://x.com/example",
-      "github": "https://github.com/example"
+  {
+    "footer": {
+      "socials": {
+        "x": "https://x.com/example",
+        "github": "https://github.com/example"
+      }
     }
   }
   ```
