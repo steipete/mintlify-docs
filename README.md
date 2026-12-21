@@ -1,45 +1,32 @@
 # Mintlify Starter Kit
 
-Use the starter kit to get your docs deployed and ready to customize.
+This repository pairs MDX guides with a sample OpenAPI reference. Start with
+[Quickstart](quickstart.mdx) or edit the navigation and theme in [docs.json](docs.json).
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+## Preview
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+Use **Node.js 24** to match CI. Mintlify CLI 4.3.204 requires Node.js 22.20 or later and excludes Node.js 25.
+Run these commands from the directory containing `docs.json`.
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
-
-## Development
-
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
-
-```
-npm i -g mint
+```sh
+node --version
+npx --yes --package mint@4.3.204 mint dev
 ```
 
-Run the following command at the root of your documentation, where your `docs.json` is located:
+Open the URL printed by the CLI, normally `http://localhost:3000`. See
+[Development](development.mdx) for custom ports and troubleshooting.
 
+## Check changes
+
+Run the same checks as [the Docs workflow](.github/workflows/docs.yml).
+
+```sh
+npx --yes --package mint@4.3.204 mint validate --telemetry=false
+npx --yes --package mint@4.3.204 mint broken-links --telemetry=false
+npx --yes --package mint@4.3.204 mint a11y --telemetry=false
 ```
-mint dev
-```
 
-View your local preview at `http://localhost:3000`.
+## Publishing
 
-CI validates content, navigation, configuration, and OpenAPI using the pinned Mintlify CLI. Run the same check locally with `npx --yes --package mint@4.3.34 mint validate --telemetry=false`.
-
-## Publishing changes
-
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
-
-## Need help?
-
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+When the repository is connected through the [Mintlify GitHub app](https://dashboard.mintlify.com/settings/organization/github-app),
+pushes to the configured deployment branch publish the site automatically.
