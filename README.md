@@ -6,11 +6,11 @@ This repository pairs MDX guides with a sample OpenAPI reference. Start with
 ## Preview
 
 Use **Node.js 24** to match CI. Mintlify CLI 4.3.204 requires Node.js 22.20 or later and excludes Node.js 25.
-Run these commands from the directory containing `docs.json`.
+Run these commands from the directory containing `docs.json`. The starter uses `npx` to run the pinned CLI.
 
 ```sh
 node --version
-npx --yes --package mint@4.3.204 mint dev
+node scripts/mint.mjs dev
 ```
 
 Open the URL printed by the CLI, normally `http://localhost:3000`. See
@@ -21,10 +21,13 @@ Open the URL printed by the CLI, normally `http://localhost:3000`. See
 Run the same checks as [the Docs workflow](.github/workflows/docs.yml).
 
 ```sh
-npx --yes --package mint@4.3.204 mint validate --telemetry=false
-npx --yes --package mint@4.3.204 mint broken-links --telemetry=false
-npx --yes --package mint@4.3.204 mint a11y --telemetry=false
+node --test test/starter.test.mjs
+node scripts/mint.mjs validate --telemetry=false
+node scripts/mint.mjs broken-links --check-anchors --check-snippets --telemetry=false
+node scripts/mint.mjs a11y --telemetry=false
 ```
+
+Use the starter command for [scoped checks](development.mdx#validating-links). It rejects blank filters before Mint can apply fixes to the whole site.
 
 ## Publishing
 

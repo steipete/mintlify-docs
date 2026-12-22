@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Reject empty file and workspace filters in the starter commands before Mint can widen a check or edit to the whole site.
+- Fit video embeds to mobile screens and keep the sample API in read-only example mode until a working server is configured.
+
 - Document the supported Node.js versions for Mintlify CLI 4.3.204 and check the minimum in CI. Thanks @SebTardif. (#4)
 - Improve text contrast, add image descriptions, and check accessibility and links in CI.
 - Correct the starter paths for editor rules, snippets, navigation, and API examples.

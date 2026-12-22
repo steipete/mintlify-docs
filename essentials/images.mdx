@@ -33,19 +33,20 @@ Use an `<img>` element to set dimensions or supply different images for light an
 
 ### iFrames
 
-Give the frame a descriptive title and use the provider's embed URL.
+Give the frame a descriptive title and use the provider's embed URL. Set its width to the available space and use an aspect ratio to keep it proportional on phones.
 
 <iframe
-  width="560"
-  height="315"
+  width="100%"
   src="https://www.youtube.com/embed/4KzFe50RQkQ"
   title="The Wind in the Trees"
   allowFullScreen
-  style={{ width: "100%", borderRadius: "0.5rem" }}
+  style={{ aspectRatio: "16 / 9", borderRadius: "0.5rem" }}
 ></iframe>
 
 ```html
 <iframe
+  width="100%"
+  style="aspect-ratio: 16 / 9; border-radius: 0.5rem"
   src="https://www.youtube.com/embed/4KzFe50RQkQ"
   title="The Wind in the Trees"
   allowfullscreen
