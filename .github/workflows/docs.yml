@@ -10,17 +10,19 @@ jobs:
     strategy:
       matrix:
         node: ["22.20.0", "24"]
-    env:
-      MINT_VERSION: "4.3.204"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
+      - name: Install the pinned CLI and its dependencies
+        run: npm ci --ignore-scripts
+      - name: Check starter examples and command arguments
+        run: node --test test/starter.test.mjs
       - name: Validate content, navigation, configuration, and OpenAPI
-        run: npx --yes --package "mint@$MINT_VERSION" mint validate --telemetry=false
+        run: node scripts/mint.mjs validate --telemetry=false
       - name: Check links and accessibility
         if: matrix.node == '24'
         run: |
-          npx --yes --package "mint@$MINT_VERSION" mint broken-links --telemetry=false
-          npx --yes --package "mint@$MINT_VERSION" mint a11y --telemetry=false
+          node scripts/mint.mjs broken-links --check-anchors --check-snippets --telemetry=false
+          node scripts/mint.mjs a11y --telemetry=false

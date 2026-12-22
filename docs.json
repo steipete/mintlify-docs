@@ -2,6 +2,11 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Mint Starter Kit",
+  "api": {
+    "playground": {
+      "display": "simple"
+    }
+  },
   "colors": {
     "primary": "#166534",
     "light": "#07C983",
