@@ -1,7 +1,7 @@
-import { spawnSync } from "node:child_process";
-import { dirname, join } from "node:path";
+import { existsSync } from "node:fs";
+import manifest from "../package.json" with { type: "json" };
 
-const version = "4.3.204";
+const version = manifest.devDependencies.mint;
 const help = {
   dev: "[--port PORT] [--no-open] [--workspace FILE] [--groups GROUP...]",
   validate: "[--files FILE...] [--fix] [--no-build] [--groups GROUP...] [--enable RULE...] [--disable RULE...]",
@@ -28,7 +28,7 @@ if (command === "--version" || command === "-v") {
 if (!commands.includes(command)) fail(usage);
 if (args.length === 1 && ["-h", "--help"].includes(args[0])) {
   console.log(`Usage: node scripts/mint.mjs ${command} ${help[command]}`);
-  console.log(`For all options, run npx --yes --package mint@${version} mint ${command} --help`);
+  console.log(`For all options, run node node_modules/mint/index.js ${command} --help`);
   process.exit(0);
 }
 
@@ -42,9 +42,6 @@ for (const [i, arg] of args.entries()) {
   if (!value?.trim() || value.startsWith("-")) fail(`${key} requires a nonblank value`);
 }
 
-const npx = process.platform === "win32"
-  ? [process.execPath, join(dirname(process.execPath), "node_modules/npm/bin/npx-cli.js")]
-  : ["npx"];
-const result = spawnSync(npx[0], [...npx.slice(1), "--yes", "--package", `mint@${version}`, "mint", command, ...args], { stdio: "inherit" });
-if (result.error) fail(result.error.message);
-process.exitCode = result.status ?? (result.signal === "SIGINT" ? 130 : 1);
+const cli = new URL("../node_modules/mint/index.js", import.meta.url);
+if (!existsSync(cli)) fail("Run npm ci --ignore-scripts in the starter directory first.");
+await import(cli.href);

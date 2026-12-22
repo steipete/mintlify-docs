@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Lock the Mintlify CLI dependency tree and use patched releases of Sharp, js-yaml and semver on developer machines and in CI.
+
 - Reject empty file and workspace filters in the starter commands before Mint can widen a check or edit to the whole site.
 - Fit video embeds to mobile screens and keep the sample API in read-only example mode until a working server is configured.
 

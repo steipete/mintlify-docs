@@ -6,10 +6,11 @@ This repository pairs MDX guides with a sample OpenAPI reference. Start with
 ## Preview
 
 Use **Node.js 24** to match CI. Mintlify CLI 4.3.204 requires Node.js 22.20 or later and excludes Node.js 25.
-Run these commands from the directory containing `docs.json`. The starter uses `npx` to run the pinned CLI.
+Run these commands from the directory containing `docs.json`. The lockfile includes patched versions of Sharp, js-yaml and semver for the preview and validation tools.
 
 ```sh
 node --version
+npm ci --ignore-scripts
 node scripts/mint.mjs dev
 ```
 
@@ -18,9 +19,10 @@ Open the URL printed by the CLI, normally `http://localhost:3000`. See
 
 ## Check changes
 
-Run the same checks as [the Docs workflow](.github/workflows/docs.yml).
+Run the same checks as [the Docs workflow](.github/workflows/docs.yml). Skip the install line if you already installed dependencies for the preview.
 
 ```sh
+npm ci --ignore-scripts
 node --test test/starter.test.mjs
 node scripts/mint.mjs validate --telemetry=false
 node scripts/mint.mjs broken-links --check-anchors --check-snippets --telemetry=false

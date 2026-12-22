@@ -13,7 +13,7 @@ for (const [command, options] of [
   ["dev", ["--workspace", "--groups", "--port", "-p"]],
   ["a11y", ["--region"]],
 ]) {
-  test(`${command} help works offline without invoking npx`, () => {
+  test(`${command} help works offline without invoking Mint`, () => {
     const result = run(command, "--help");
     assert.equal(result.status, 0);
     assert.equal(result.stderr, "");

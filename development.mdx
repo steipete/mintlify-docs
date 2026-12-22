@@ -16,6 +16,7 @@ Check your Node.js version, then start the same Mintlify CLI version used by thi
 
 ```bash
 node --version
+npm ci --ignore-scripts
 node scripts/mint.mjs dev
 ```
 
@@ -31,7 +32,7 @@ node scripts/mint.mjs dev --port 3333
 
 ## Validating links
 
-Run these checks before opening a pull request. Validation builds the docs and checks the OpenAPI specification. The other checks find broken internal links, missing image descriptions, and low contrast.
+On a fresh checkout, run `npm ci --ignore-scripts` first. If the preview is running, use a second terminal in the same directory for these checks. Validation builds the docs and checks the OpenAPI specification. The other checks find broken internal links, missing image descriptions, and low contrast.
 
 ```bash
 node --test test/starter.test.mjs
@@ -58,7 +59,7 @@ If the repository is connected to Mintlify, check the deployment status on the c
   <Accordion title='Error: Could not load the "sharp" module using the darwin-arm64 runtime'>
     1. Run `node --version`. Use Node.js 22.20 or later, excluding Node.js 25. CI uses Node.js 24.
     2. On Apple silicon, run `node -p "process.arch"`. A native installation prints `arm64`.
-    3. Restart the preview with `node scripts/mint.mjs dev`. The starter uses `npx` to run the pinned version independently of a global installation.
+    3. Run `npm ci --ignore-scripts` to reinstall the locked packages for your platform. Restart the preview with `node scripts/mint.mjs dev`.
   </Accordion>
   <Accordion title="The preview shows a 404">
     Start the CLI in the folder containing `docs.json`. Check that the page path matches its MDX filename, including capitalization, in [navigation](/essentials/navigation).
